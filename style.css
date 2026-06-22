@@ -1,0 +1,310 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --cor-de-fundo: #b59b63;
+    --cor-cabecalho: #343232;
+}
+
+body {
+    background-color: var(--cor-de-fundo);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
+        Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    color: aliceblue;
+}
+
+/*Estilizações do Cabeçalho*/
+header {
+    background-color: var(--cor-cabecalho);
+    display: flex;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+    height: auto;
+    box-shadow: 0 4px 15px black;
+    margin-bottom: 25px;
+}
+
+.container-cabecalho {
+    width: 100%;
+    max-width: 1100px;
+    height: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: auto;
+    padding: 20px;
+}
+
+.menu-navegacao {
+    display: flex;
+    gap: 20px;
+}
+
+.menu-navegacao a {
+    color: aliceblue;
+    text-decoration: none;
+    font-weight: bold;
+    position: relative;
+    padding: 4px 0;
+}
+
+.menu-navegacao a.active {
+    border-bottom: solid 2px #f8e1e1;
+}
+
+#imagem-logo {
+    width: 60px;
+    height: 60px;
+}
+
+/*Estilizações para títulos e subtítulos*/
+h1,
+h2 {
+    text-shadow: 1px 2px 2px black;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+/*Estilizações padrão para imagens ilsutrativas de cada página*/
+.secao-image {
+    width: 100%;
+    max-width: 500px;
+    height: auto;
+    display: flex;
+    position: relative;
+    align-items: center;
+    justify-content: center;
+    margin: auto;
+    border-radius: 20px;
+    margin-top: 20px;
+    overflow: hidden;
+    box-shadow: 2px 4px 10px #000000;
+}
+
+.imagem {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/*Estilizações referentes ao container te texto/conteúdo da página*/
+.container-conteudo-texto {
+    width: 100%;
+    max-width: 850px;
+    height: auto;
+    display: grid;
+    position: relative;
+    align-items: center;
+    justify-content: center;
+    text-align: justify;
+    margin: auto;
+    margin-top: 25px;
+    margin-bottom: 25px;
+    padding: 10px 20px;
+    border-radius: 15px;
+    background-color: rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+}
+
+.container-conteudo-texto>p {
+    margin-bottom: 15px;
+}
+
+
+/*Estilizações dos cards da aba projetos*/
+.container-projetos {
+    display: grid;
+    position: relative;
+    grid-template-columns: repeat(4, 1fr);
+    align-items: center;
+    justify-items: center;
+    margin: 20px auto;
+    padding: 10px;
+    width: 100%;
+    max-width: 1000px;
+}
+
+.cards {
+    width: 90%;
+    height: 325px;
+    margin: 10px;
+    border: 2px solid #ffffff;
+    border-radius: 10px;
+    background-color: #414141;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.cards>section {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-evenly;
+    text-align: justify;
+    padding: 15px;
+
+}
+
+.cards section h2 {
+    font-size: 15px;
+    font-weight: bold;
+    top: 5px;
+}
+
+.cards section .imagem-cards {
+    width: 150px;
+    height: 130px;
+    border-radius: 10px;
+    box-shadow: 1px 2px 3px black;
+}
+
+.cards:hover {
+    background-color: #bcb9b9;
+    box-shadow: 2px 8px 8px #000000;
+    transform: translateY(-5px);
+}
+
+/*estilização padrão para rodapé*/
+footer {
+    margin-top: 30px;
+    margin-bottom: 15px;
+    text-align: center;
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+/*estilizações padrões para exibição das redes sociais no rodapé*/
+.container-redes {
+    width: 100%;
+    max-width: 500px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: auto;
+    margin-top: 15px;
+}
+
+.container-redes ul {
+    list-style: none;
+    display: flex;
+    gap: 16px;
+    padding: 0;
+}
+
+.icone-rede {
+    width: 24px;
+    height: 24px;
+}
+
+/*animação padrão para páginas como um todo*/
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+main {
+    animation: fadeInUp 1.0s ease;
+}
+
+/*Estilizações padrões para botão de "voltar ao topo da página"*/
+#btn-topo {
+    position: fixed;
+    width: 45px;
+    height: 45px;
+    background-color: var(--cor-cabecalho);
+    bottom: 30px;
+    right: 30px;
+    color: aliceblue;
+    cursor: pointer;
+    visibility: hidden;
+    opacity: 0;
+    border-radius: 50%;
+}
+
+#btn-topo.visivel {
+    opacity: 1;
+    visibility: visible;
+}
+
+#btn-topo:hover {
+    transform: translateY(-4px)
+}
+
+/*Responsividade para Tablet*/
+@media (max-width: 768px) {
+    .container-projetos {
+        grid-template-columns: repeat(2, 1fr)
+    }
+
+    .secao-image {
+        max-width: 80%;
+    }
+
+    .container-conteudo-texto {
+        max-width: 90%;
+    }
+}
+
+/*Responsividade para mobile*/
+@media (max-width: 480px) {
+    .container-cabecalho {
+        padding: 10px;
+    }
+
+    .menu-navegacao {
+        gap: 10px;
+    }
+
+    .menu-navegacao a {
+        font-size: 0.9rem;
+    }
+
+    #imagem-logo {
+        width: 45px;
+        height: 45px;
+    }
+
+    .container-projetos {
+        grid-template-columns: 1fr;
+    }
+
+    .secao-image {
+        max-width: 95%;
+    }
+
+    .container-conteudo-texto {
+        max-width: 95%;
+        padding: 15px;
+    }
+
+    .cards {
+        width: 95%;
+        height: auto;
+        min-height: 280px;
+    }
+
+    #btn-topo {
+        bottom: 15px;
+        right: 15px;
+        width: 38px;
+        height: 38px;
+        font-size: 1rem;
+    }
+}
